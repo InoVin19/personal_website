@@ -363,9 +363,14 @@
         /* Projects Section */
         .projects-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* Two columns */
-            grid-template-rows: repeat(2, auto); /* Two rows */
+            grid-template-columns: repeat(2, 1fr);
             gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
         }
 
         .project-card {
