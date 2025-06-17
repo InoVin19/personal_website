@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinnie Inocencio - Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-dot {
+            color: #4ade80;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e0f2fe;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            min-height: calc(100vh - 100px);
+            align-items: center;
+            padding: 50px 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .greeting {
+            font-size: 24px;
+            color: #4ade80;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 70px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .title-line {
+            height: 3px;
+            width: 60px;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            margin-right: 20px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .title-highlight {
+            color: #22d3ee;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a {
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, #4ade80, #22d3ee);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .resume-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 25px;
+            height: 50px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #4ade80, #22d3ee);
+            color: #0d1b2a;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .resume-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-img-container {
+            position: relative;
+            width: 400px;
+            height: 500px;
+        }
+
+        .hero-img-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #4ade80, #22d3ee);
+            transform: rotate(6deg);
+        }
+
+        .hero-img-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: #1e293b;
+            background-size: cover;
+            background-position: center;
+            transform: rotate(-3deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .pixel-art-container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .pixel {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-placeholder {
+            font-size: 100px;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Pixel Art Elements */
+        .pixel-element {
+            position: absolute;
+            z-index: 1;
+            animation: float 8s infinite ease-in-out;
+            image-rendering: pixelated;
+        }
+
+        .pixel-element.thunderbolt {
+            top: 10%;
+            left: 5%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+        }
+
+        .pixel-element.invader-1 {
+            bottom: 20%;
+            right: 10%;
+            width: 50px;
+            height: 50px;
+            animation-delay: 1s;
+        }
+
+        .pixel-element.invader-2 {
+            top: 40%;
+            right: 30%;
+            width: 40px;
+            height: 40px;
+            animation-delay: 2s;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #a3b3cc;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* What I Do Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(74, 222, 128, 0.3);
+        }
+
+        .skill-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #4ade80;
+        }
+
+        .skill-card p {
+            color: #cbd5e1;
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two columns */
+            grid-template-rows: repeat(2, auto); /* Two rows */
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #22d3ee;
+        }
+
+        .project-status {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.15);
+            color: #4ade80;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project-tag {
+            background: rgba(34, 211, 238, 0.15);
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(74, 222, 128, 0.1);
+            color: #4ade80;
+            font-size: 20px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.2); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.2; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .name {
+                font-size: 60px;
+            }
+            .title {
+                font-size: 28px;
+            }
+            .hero-img-container {
+                width: 350px;
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+            .title-container {
+                justify-content: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .nav-links {
+                gap: 25px;
+            }
+            .name {
+                font-size: 50px;
+            }
+            .title {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                gap: 15px;
+            }
+            .nav-links a {
+                font-size: 14px;
+            }
+            .name {
+                font-size: 40px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .hero-img-container {
+                width: 280px;
+                height: 360px;
+            }
+            .logo-text {
+                font-size: 20px;
+            }
+            .greeting {
+                font-size: 20px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pixel art elements -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%234ade80' d='M16,16 L48,16 L32,48 Z'/%3E%3C/svg%3E" alt="Thunderbolt" class="pixel-element thunderbolt">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%234ade80' d='M16,16 L48,16 L48,32 L16,32 Z M24,40 L40,40 L40,48 L24,48 Z'/%3E%3C/svg%3E" alt="Space Invader" class="pixel-element invader-1">
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">
+                <div class="logo-text">vin<span class="logo-dot">•</span>ino</div>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#skills">What I Do</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="greeting">Hi! I am</div>
+                <h1 class="name">Vinnie Inocencio,</h1>
+                <div class="title-container">
+                    <div class="title-line"></div>
+                    <div class="title">Product <span class="title-highlight">Manager</span></div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/vininocencio" target="_blank" ><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/InoVin19" target="_blank" ><i class="fab fa-github"></i></a>
+                        <a href="https://www.facebook.com/vinnie.ino" target="_blank" ><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/vie_ino" target="_blank" ><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1fbdQRcSou7X-Xq3boyp2T962JL0AECvm/view?usp=sharing" target="_blank" class="resume-btn">View My Resume</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="hero-img-container">
+                    <div class="hero-img-bg"></div>
+                    <div class="hero-img-content" style="background-image: url('vinnie2_.JPG'); background-size: cover; background-position: center;">
+                        <div class="pixel-art-container">
+                            <!-- Pixel background will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I Do Section -->
+        <section id="skills" class="skills">
+            <h2 class="section-title">What I Do</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3>Product Management</h3>
+                    <i class="fas fa-tasks text-3xl text-[#00dbde]"></i>
+                    <p>Developing product vision and strategy, creating roadmaps, prioritizing features, and leading cross-functional teams to deliver successful products that meet customer needs and business goals.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Data Analytics</h3>
+                    <i class="fas fa-chart-bar text-3xl text-[#fc00ff]"></i>
+                    <p>Transforming complex data into actionable insights. Expertise in data visualization, statistical analysis, and dashboard creation to drive informed decision-making and product improvements.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Stakeholder Management</h3>
+                    <i class="fas fa-handshake text-3xl text-[#00dbde]"></i>
+                    <p>Building strong relationships with stakeholders, facilitating communication between teams, and aligning diverse perspectives to ensure project success and organizational alignment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Highlighted work demonstrating my skills and expertise</p>
+            
+            <div class="projects-container">
+                <div class="project-card">
+                    <h3>CommonGrove</h3>
+                    <span class="project-status">ongoing</span>
+                    <p>A platform for users to share commonplace notes, journal entries, and poetry.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">UX Design</span>
+                        <span class="project-tag">Web Development</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Pinoybaiting Topic Modeling</h3>
+                    <span class="project-status">ongoing</span>
+                    <p>A research paper making use of various topic modelling techniques to identify and explore the granular themes of Pinoybaiting content.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Machine Learning</span>
+                        <span class="project-tag">Data Analytics</span>
+                        <span class="project-tag">Dashboard Creation</span>
+                        <span class="project-tag">Research</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Hackercup 2023</h3>
+                    <p>A yearly flagship hackathon where participants spend 24 hours coming up with solutions to real world problems in line with the 17 SDGs.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Project Management</span>
+                        <span class="project-tag">Stakeholder Management</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Dala.ph</h3>
+                    <p>Stay tuned :></p>
+                    <div class="project-tags">
+                        <span class="project-tag">Startup</span>
+                        <span class="project-tag">Entrepreneurship</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <span>vinnieinocencio19@gmail.com</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <span>(+63) 916 267 7348</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <span>linkedin.com/in/vininocencio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Create pixel art background
+        document.addEventListener('DOMContentLoaded', function() {
+            const pixelContainer = document.querySelector('.pixel-art-container');
+            const pixelCount = 50 * 50; // 50x50 grid
+            
+            for (let i = 0; i < pixelCount; i++) {
+                const pixel = document.createElement('div');
+                pixel.className = 'pixel';
+                
+                // Randomize opacity for visual interest
+                const opacity = Math.random() * 0.1;
+                pixel.style.opacity = opacity;
+                
+                // Occasionally make some pixels brighter
+                if (Math.random() > 0.95) {
+                    pixel.style.backgroundColor = `rgba(74, 222, 128, ${opacity * 3})`;
+                } else if (Math.random() > 0.9) {
+                    pixel.style.backgroundColor = `rgba(34, 211, 238, ${opacity * 3})`;
+                }
+                
+                pixelContainer.appendChild(pixel);
+            }
+            
+            // Simple animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.skill-card, .project-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
